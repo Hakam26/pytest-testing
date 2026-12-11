@@ -38,9 +38,10 @@ def test_voorbeeld_has_digit_met_parametrize(password, expected):
 @pytest.mark.parametrize(
     "password, expected",
     [
-        # TODO: Vul hier minstens 4 gevallen in voor has_uppercase
-        # Bijvoorbeeld: ("Abc", True), ("abc", False), ...
-        ("TODO", None),  # <- Haal deze regel weg als je eigen gevallen erin staan
+        ("Abc", True),
+        ("abc", False),
+        ("", False),
+        ("123A", True),
     ],
 )
 def test_has_uppercase(password, expected):
@@ -50,9 +51,11 @@ def test_has_uppercase(password, expected):
 @pytest.mark.parametrize(
     "password, expected",
     [
-        # TODO: Vul hier minstens 4 gevallen in voor has_special
-        # Leestekens die tellen: ! @ # $ % ^ & * ?
-        ("TODO", None),  # <- Haal deze regel weg als je eigen gevallen erin staan
+        ("abc!", True),
+        ("abc", False),
+        ("", False),
+        ("abc?", True),
+        ("abc.", False),
     ],
 )
 def test_has_special(password, expected):
@@ -62,9 +65,10 @@ def test_has_special(password, expected):
 @pytest.mark.parametrize(
     "password, expected",
     [
-        # TODO: Vul hier minstens 4 gevallen in voor is_long_enough
-        # Vergeet het grensgeval niet: precies 8 tekens!
-        ("TODO", None),  # <- Haal deze regel weg als je eigen gevallen erin staan
+        ("", False),
+        ("abcdefg", False),
+        ("abcdefgh", True),
+        ("long-enough", True),
     ],
 )
 def test_is_long_enough(password, expected):
@@ -74,10 +78,11 @@ def test_is_long_enough(password, expected):
 @pytest.mark.parametrize(
     "password, expected_score",
     [
-        # TODO: Vul hier minstens 4 gevallen in voor password_score
-        # De score is 0 t/m 4: lang genoeg, cijfer, hoofdletter, leesteken
-        # Bijvoorbeeld: ("abc", 0), ("abcdefgh", 1), ...
-        ("TODO", None),  # <- Haal deze regel weg als je eigen gevallen erin staan
+        ("abc", 0),
+        ("abcdefgh", 1),
+        ("abcdef1g", 2),
+        ("Abcdefg1", 3),
+        ("Abcdef1!", 4),
     ],
 )
 def test_password_score(password, expected_score):
@@ -87,9 +92,12 @@ def test_password_score(password, expected_score):
 @pytest.mark.parametrize(
     "password, expected_strength",
     [
-        # TODO: Vul hier minstens 6 gevallen in voor password_strength
-        # Zorg dat 'zwak', 'gemiddeld' EN 'sterk' allemaal voorkomen
-        ("TODO", None),  # <- Haal deze regel weg als je eigen gevallen erin staan
+        ("abc", "zwak"),
+        ("abcdefgh", "zwak"),
+        ("abcdef1g", "gemiddeld"),
+        ("Abcdefg1", "gemiddeld"),
+        ("Abcdef1!", "sterk"),
+        ("Abcdefg1!", "sterk"),
     ],
 )
 def test_password_strength(password, expected_strength):
@@ -97,23 +105,21 @@ def test_password_strength(password, expected_strength):
 
 
 def test_find_problems_bij_slecht_wachtwoord():
-    # TODO: Roep find_problems("abc") aan
-    # TODO: Check of alle 4 de problemen erin staan
-    assert False, "Deze test faalt! Vervang deze regel met je eigen test"
+    result = find_problems("abc")
+    assert result == ["te kort", "geen cijfer", "geen hoofdletter", "geen leesteken"]
 
 
 def test_find_problems_bij_perfect_wachtwoord():
-    # TODO: Bedenk een wachtwoord dat aan alles voldoet
-    # TODO: Check of find_problems() een lege lijst teruggeeft
-    assert False, "Deze test faalt! Vervang deze regel met je eigen test"
+    assert find_problems("Abcdefg1!") == []
 
 
 @pytest.mark.parametrize(
     "password, problem",
     [
-        # TODO: Vul gevallen in waarbij je checkt of EEN bepaald probleem
-        #       in de lijst staat, bijvoorbeeld: ("abcdefgh", "geen cijfer")
-        ("TODO", None),  # <- Haal deze regel weg als je eigen gevallen erin staan
+        ("Abcdefg1", "geen leesteken"),
+        ("Abcdefg!", "geen cijfer"),
+        ("abcdefg1!", "geen hoofdletter"),
+        ("Abc1!", "te kort"),
     ],
 )
 def test_find_problems_bevat_probleem(password, problem):
